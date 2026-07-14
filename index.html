@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Odyssey Works — Portal</title>
+<meta name="description" content="Odyssey Works application portal — quick access to the ecosystem.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  background:#0b1220;color:#fff;overflow-x:hidden;
+  min-height:100vh;display:flex;flex-direction:column;
+}
+a{text-decoration:none;color:inherit}
+
+/* ── video background ── */
+.bg-video{position:fixed;inset:0;z-index:-2;overflow:hidden;background:#0b1220}
+.bg-video video{width:100%;height:100%;object-fit:cover}
+.bg-scrim{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,9,18,.25),rgba(5,9,18,.15) 40%,rgba(5,9,18,.45));pointer-events:none}
+
+/* ── layout ── */
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;width:100%;max-width:1280px;margin:0 auto;padding:56px 32px 80px}
+
+/* ── search (classic Heimdall) ── */
+.searchbar{display:flex;width:min(560px,100%);margin-bottom:min(14vh,150px);box-shadow:0 8px 30px rgba(0,0,0,.35);border-radius:5px;overflow:hidden}
+.searchbar input{
+  flex:1;border:none;outline:none;padding:15px 18px;font-size:15px;
+  background:#fff;color:#333;font-family:inherit;
+}
+.searchbar input::placeholder{color:#999}
+.searchbar button{
+  border:none;cursor:pointer;padding:0 26px;font-size:13px;font-weight:700;
+  letter-spacing:.04em;text-transform:uppercase;color:#fff;
+  background:#d64d55;transition:background .2s;font-family:inherit;
+}
+.searchbar button:hover{background:#c13d45}
+
+/* ── tile grid ── */
+.tiles{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+  gap:22px;width:100%;max-width:1240px;
+}
+.tile{
+  position:relative;display:flex;align-items:center;height:88px;
+  background:rgba(20,26,38,.72);border-radius:6px;
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  box-shadow:0 6px 22px rgba(0,0,0,.4);
+  overflow:hidden;transition:transform .18s,background .18s,box-shadow .18s;
+}
+.tile::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--tint) 0%,transparent 65%);opacity:.4;pointer-events:none;transition:opacity .18s}
+.tile:hover{transform:translateY(-3px);background:rgba(26,33,48,.85);box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.tile:hover::before{opacity:.6}
+.tile-icon{
+  flex-shrink:0;width:54px;height:54px;margin:0 16px 0 18px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:19px;letter-spacing:-.02em;color:#fff;
+  background:var(--tint);box-shadow:0 3px 10px rgba(0,0,0,.35);
+  position:relative;z-index:1;
+}
+.tile-icon img{width:70%;height:70%;object-fit:contain}
+.tile-text{flex:1;min-width:0;position:relative;z-index:1;padding-right:8px}
+.tile-name{display:block;font-size:16px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile-sub{display:block;font-size:11px;color:rgba(255,255,255,.55);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile-go{
+  flex-shrink:0;width:56px;align-self:stretch;display:flex;align-items:center;justify-content:center;
+  border-left:1px solid rgba(255,255,255,.09);position:relative;z-index:1;
+  color:rgba(255,255,255,.75);transition:color .18s,background .18s;
+}
+.tile:hover .tile-go{color:#fff;background:rgba(255,255,255,.06)}
+.tile-go svg{width:20px;height:20px}
+
+/* ── footer brand ── */
+.portal-foot{
+  position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:center;
+  gap:10px;padding:14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.5);background:linear-gradient(180deg,transparent,rgba(5,9,18,.55));
+  pointer-events:none;
+}
+.portal-foot img{height:20px;width:auto;opacity:.8}
+.portal-foot a{pointer-events:auto;color:rgba(255,255,255,.5)}
+.portal-foot a:hover{color:#fff}
+
+@media(max-width:640px){
+  .stage{padding:32px 18px 90px}
+  .searchbar{margin-bottom:40px}
+  .tiles{grid-template-columns:1fr;gap:14px}
+  .tile{height:76px}
+  .tile-icon{width:46px;height:46px;margin:0 14px 0 14px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.bg-video video{display:none}}
+</style>
+</head>
+<body>
+
+<div class="bg-video" aria-hidden="true">
+  <video autoplay muted loop playsinline preload="auto">
+    <source src="assets/portal-bg.mp4" type="video/mp4">
+  </video>
+</div>
+<div class="bg-scrim" aria-hidden="true"></div>
+
+<main class="stage">
+
+  <form class="searchbar" action="https://www.google.com/search" method="get" target="_blank" rel="noopener">
+    <input type="text" name="q" placeholder="Google search..." autocomplete="off" aria-label="Google search">
+    <button type="submit">Search</button>
+  </form>
+
+  <div class="tiles">
+
+    <a class="tile" style="--tint:#E8584A" href="https://www.odyssey-works.io/" target="_blank" rel="noopener">
+      <span class="tile-icon">OW</span>
+      <span class="tile-text"><span class="tile-name">Odyssey Works</span><span class="tile-sub">odyssey-works.io</span></span>
+      <span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg></span>
+    </a>
+
+    <a class="tile" style="--tint:#3A7BD5" href="https://www.hal8.ai/" target="_blank" rel="noopener">
+      <span class="tile-icon">H8</span>
+      <span class="tile-text"><span class="tile-name">HAL8</span><span class="tile-sub">hal8.ai</span></span>
+      <span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg></span>
+    </a>
+
+    <a class="tile" style="--tint:#2C9C8F" href="https://hal8.odyssey-works.io/" target="_blank" rel="noopener">
+      <span class="tile-icon">AI</span>
+      <span class="tile-text"><span class="tile-name">AI Harness</span><span class="tile-sub">hal8.odyssey-works.io</span></span>
+      <span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg></span>
+    </a>
+
+    <a class="tile" style="--tint:#7A5CD6" href="https://satoshigreek.github.io/skyline-ai-bridge/" target="_blank" rel="noopener">
+      <span class="tile-icon">SK</span>
+      <span class="tile-text"><span class="tile-name">Skyline AI Bridge</span><span class="tile-sub">satoshigreek.github.io</span></span>
+      <span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg></span>
+    </a>
+
+    <a class="tile" style="--tint:#C98A2B" href="https://satoshigreek.github.io/loop-harness-kit/" target="_blank" rel="noopener">
+      <span class="tile-icon">LH</span>
+      <span class="tile-text"><span class="tile-name">Loop Harness Kit</span><span class="tile-sub">satoshigreek.github.io</span></span>
+      <span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg></span>
+    </a>
+
+    <a class="tile" style="--tint:#4B8F3F" href="https://satoshigreek.github.io/AP3X-FUSION-ECOSYSTEM-HUB/apex-fusion-ecosystem-hub.html" target="_blank" rel="noopener">
+      <span class="tile-icon">AF</span>
+      <span class="tile-text"><span class="tile-name">AF Ecosystem</span><span class="tile-sub">ecosystem overview</span></span>
+      <span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg></span>
+    </a>
+
+    <a class="tile" style="--tint:#B0483E" href="https://satoshigreek.github.io/apex-dashboard/master-apex-executive.html" target="_blank" rel="noopener">
+      <span class="tile-icon">AF</span>
+      <span class="tile-text"><span class="tile-name">AF Explorer</span><span class="tile-sub">master dashboard</span></span>
+      <span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg></span>
+    </a>
+
+    <a class="tile" style="--tint:#C9762B" href="https://satoshigreek.github.io/APEX-FUSION-MULTI-CHAIN-METAMASK-SNAP/app/" target="_blank" rel="noopener">
+      <span class="tile-icon">MM</span>
+      <span class="tile-text"><span class="tile-name">MetaMask Snap</span><span class="tile-sub">Apex Fusion multi-chain</span></span>
+      <span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg></span>
+    </a>
+
+  </div>
+</main>
+
+<div class="portal-foot">
+  <img src="assets/logo.png" alt="">
+  <span><a href="https://www.odyssey-works.io/" target="_blank" rel="noopener">Odyssey Works</a> — Portal</span>
+</div>
+
+</body></html>
